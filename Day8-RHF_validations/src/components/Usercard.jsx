@@ -1,6 +1,6 @@
 import React from 'react'
 
-const Usercard = ({ users }) => {
+const Usercard = ({ users, deleteUser, ind }) => {
     return (
         <div className='group w-full max-w-sm bg-zinc-900 border border-zinc-800 rounded-2xl p-5 flex flex-col gap-5 shadow-lg hover:border-purple-500/50 hover:shadow-purple-500/10 transition-all duration-300'>
 
@@ -36,7 +36,11 @@ const Usercard = ({ users }) => {
                     Update
                 </button>
 
-                <button className='flex-1 bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white font-medium py-2.5 px-3 rounded-xl transition-all duration-200 cursor-pointer'>
+                <button 
+                onClick={() => {
+                    deleteUser(ind)
+                }}
+                className='flex-1 bg-red-500/10 text-red-400 border border-red-500/20 hover:bg-red-500 hover:text-white font-medium py-2.5 px-3 rounded-xl transition-all duration-200 cursor-pointer'>
                     Delete
                 </button>
             </div>
