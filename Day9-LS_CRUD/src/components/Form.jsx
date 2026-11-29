@@ -1,6 +1,7 @@
 import React, { use, useState } from 'react'
+import { nanoid } from "nanoid"
 import { useForm } from 'react-hook-form'
-const Form = ({ setUsers, setToggle, users }) => {
+const Form = ({ setUsers, setToggle, users, updatedData }) => {
     let {
         register,
         handleSubmit,
@@ -8,16 +9,25 @@ const Form = ({ setUsers, setToggle, users }) => {
         formState: {
             errors
         } } = useForm({
-            mode: "onChange"
+            mode: "onChange",
+            defaultValues: updatedData
         })
     return (
         <div className='flex flex-col gap-6 items-center'>
             <h1 className='font-semibold text-white text-xl'>Create User</h1>
             <form
                 onSubmit={handleSubmit((data) => {
-                    let userArr = [...users, data]
-                    setUsers(userArr)
-                    localStorage.setItem("users", JSON.stringify(userArr))
+                    if (updatedData) {
+                        setUsers((prev) => {
+                            return prev.map((val) => {
+                                return val.id === updatedData.id ? { ...data } : val
+                            })
+                        })
+                    } else {
+                        let userArr = [...users, { ...data, id: nanoid() }]
+                        setUsers(userArr)
+                        localStorage.setItem("users", JSON.stringify(userArr))
+                    }
                     setToggle((prev) => !prev)
                     reset();
                 })}
