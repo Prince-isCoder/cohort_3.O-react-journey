@@ -226,4 +226,3 @@ const UserCard = ({ user }) => {
 - Sibling components (`Form.jsx` ↔ `UserCard.jsx`) still can't share state directly — lift it to the common parent (`App.jsx`) and pass data/setters down as props, same principle as Day 6.
 - When a setter is passed down without its paired state value, use the functional update form (`prev => [...prev, data]`) instead of referencing a local variable that no longer exists in that component.
 - Every `.map()`-rendered list still needs a stable `key` — pass the individual item (`user={elem}`), not the whole array, to each child.
- 
